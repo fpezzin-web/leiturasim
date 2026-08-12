@@ -255,6 +255,46 @@
         }
       }
 .section-label,.agente-tag{font-size:.75rem}
+    /* CTA flutuante */
+    #cta-flutuante{
+      position:fixed;
+      bottom:1.25rem;
+      right:5.6rem;
+      z-index:9999;
+      display:flex;align-items:center;justify-content:center;
+      height:54px;
+      padding:0 1.15rem;
+      border-radius:100px;
+      background:#EA580C;
+      color:#fff;
+      font-family:'Inter',sans-serif;
+      font-size:0.92rem;
+      font-weight:800;
+      letter-spacing:0.02em;
+      text-decoration:none;
+      white-space:nowrap;
+      box-shadow:0 4px 20px rgba(234,88,12,0.45);
+      opacity:0;
+      visibility:hidden;
+      transform:translateY(12px);
+      transition:opacity .35s ease,transform .35s ease,visibility .35s;
+    }
+    #cta-flutuante.visivel{
+      opacity:1;
+      visibility:visible;
+      transform:translateY(0);
+      animation:cta-pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes cta-pulse{
+      0%,100%{box-shadow:0 4px 20px rgba(234,88,12,.45),0 0 0 0 rgba(234,88,12,.55)}
+      50%{box-shadow:0 4px 20px rgba(234,88,12,.45),0 0 0 14px rgba(234,88,12,0)}
+    }
+    @media (prefers-reduced-motion:reduce){
+      #cta-flutuante.visivel{animation:none}
+    }
+    @media (max-width:370px){
+      #cta-flutuante{font-size:0.82rem;padding:0 0.85rem;right:4.9rem}
+    }
   </style>
 </head>
 <body>
@@ -274,7 +314,7 @@
       </div>
     </div>
 
-    <a href="#depoimentos" class="reveal" style="display:block;width:100%;background:#EA580C;color:#fff;font-weight:700;padding:1.1rem;border-radius:8px;text-decoration:none;font-size:1rem;text-align:center;text-transform:uppercase;letter-spacing:0.05em;margin-top:1.5rem;box-shadow:0 4px 20px rgba(234,88,12,0.4);animation:badge-pulse 1.5s ease-in-out infinite;">Ver os resultados reais de quem já usa</a>
+    <a href="https://pay.hotmart.com/Y102564448I?off=orbisdw4" class="reveal" style="display:block;width:100%;background:#EA580C;color:#fff;font-weight:700;padding:1.1rem;border-radius:8px;text-decoration:none;font-size:1rem;text-align:center;text-transform:uppercase;letter-spacing:0.05em;margin-top:1.5rem;box-shadow:0 4px 20px rgba(234,88,12,0.4);animation:badge-pulse 1.5s ease-in-out infinite;">Quero transformar a forma que leio</a>
 
     <div class="hero-stats reveal">
       <div><div class="stat-num">✦</div><div class="stat-label">Método inovador com IA</div></div>
@@ -363,7 +403,7 @@
 
   </section>
 
-  <section style="padding:3rem 1.25rem;background:#0B1F3A;">
+  <section id="metodo" style="padding:3rem 1.25rem;background:#0B1F3A;">
 
   <div class="section-label reveal" style="color:rgba(255,255,255,0.35);">
     O método
@@ -532,7 +572,7 @@
   </section>
 
   <div style="text-align:center;padding:0 1.25rem 3rem;background:#EEF4FB;">
-    <a href="#inscricao" style="display:inline-block;background:#EA580C;color:#fff;font-weight:700;padding:1rem 2rem;border-radius:8px;text-decoration:none;font-size:1rem;text-transform:uppercase;letter-spacing:0.05em;">Quero fazer parte do S.I.M.</a>
+    <a href="https://pay.hotmart.com/Y102564448I?off=orbisdw4" style="display:inline-block;background:#EA580C;color:#fff;font-weight:700;padding:1rem 2rem;border-radius:8px;text-decoration:none;font-size:1rem;text-transform:uppercase;letter-spacing:0.05em;">Quero fazer parte do S.I.M.</a>
   </div>
 
 
@@ -1185,7 +1225,7 @@
           A Aurora foi criada para fechar a base. Antes de desenvolver qualquer habilidade, é preciso saber por que aquela habilidade importa para você. A Aurora constrói esse propósito, o ponto de partida que torna o desenvolvimento real.
         </p>
         <p style="font-size:1rem;color:#3D5A80;line-height:1.85;margin-bottom:1.5rem;">
-          Hoje o sistema tem mais de 50 usuários que aplicam o protocolo em contextos que vão da preparação para provas a estudos de pós-graduação, de aprendizado de novas áreas a análise crítica de decisões profissionais.
+          Hoje o sistema tem mais de 100 usuários que aplicam o protocolo em contextos que vão da preparação para provas a estudos de pós-graduação, de aprendizado de novas áreas a análise crítica de decisões profissionais.
         </p>
 
         <!-- Formação profissional -->
@@ -1265,6 +1305,7 @@
     const observer=new IntersectionObserver((entries)=>{entries.forEach((entry,i)=>{if(entry.isIntersecting){setTimeout(()=>entry.target.classList.add('visible'),i*80);observer.unobserve(entry.target)}})},{threshold:.08});
     reveals.forEach(el=>observer.observe(el));
   </script>
+<a href="https://pay.hotmart.com/Y102564448I?off=orbisdw4" id="cta-flutuante" aria-label="Ir para o checkout do S.I.M.">Quero começar</a>
 <div style="position:fixed;bottom:1.25rem;right:1.25rem;z-index:9999;display:flex;align-items:flex-end;gap:0.6rem;">
   <div id="wpp-balloon" style="background:#fff;border:1px solid rgba(0,0,0,0.1);border-radius:12px 12px 0 12px;padding:0.6rem 0.9rem;font-size:0.75rem;font-weight:500;color:#0B1F3A;box-shadow:0 4px 16px rgba(0,0,0,0.12);max-width:160px;line-height:1.4;animation:balloon-in 0.4s ease forwards;">
     Ainda com dúvidas? Manda um WhatsApp 👋
@@ -1283,6 +1324,7 @@
       setTimeout(function() { balloon.style.display = 'none'; }, 400);
     }, 5000);
     setInterval(function() {
+      if (balloon.dataset.desligado) return;
       balloon.style.display = 'block';
       balloon.style.opacity = '0';
       setTimeout(function() {
@@ -1312,6 +1354,25 @@
     });
   }
   window.moverDiario = moverDiario;
+})();
+</script>
+
+<script>
+(function(){
+  var cta = document.getElementById('cta-flutuante');
+  var alvo = document.getElementById('metodo');
+  if(!cta || !alvo) return;
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        cta.classList.add('visivel');
+        var balao = document.getElementById('wpp-balloon');
+        if(balao){ balao.dataset.desligado = '1'; balao.style.display = 'none'; }
+        obs.disconnect();
+      }
+    });
+  },{threshold:0.05});
+  obs.observe(alvo);
 })();
 </script>
 
