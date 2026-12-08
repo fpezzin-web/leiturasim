@@ -212,6 +212,24 @@
     .hero-cta-linha { margin-top: 16px; font-size: 14px; color: var(--sim-nevoa); letter-spacing: 0.2px; }
     .hero-phone { animation: fadeUpIn 1s ease 0.15s both; }
 
+    /* VSL no celular da primeira dobra: capa leve, o player do Vimeo só carrega no clique */
+    .vsl {
+      position: relative; display: block; width: 100%; aspect-ratio: 9 / 16;
+      border: 0; padding: 0; margin: 0; border-radius: 30px; overflow: hidden;
+      background: var(--sim-tinta, #0B1F3A); cursor: pointer; font: inherit; color: inherit;
+    }
+    .vsl img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+    .vsl iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .vsl-play {
+      position: absolute; left: 50%; top: 62%; transform: translate(-50%, -50%);
+      width: 76px; height: 76px; border-radius: 50%;
+      background: var(--sim-laranja); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 10px 30px rgba(234,88,12,0.45); transition: transform 0.25s ease;
+    }
+    .vsl:hover .vsl-play, .vsl:focus-visible .vsl-play { transform: translate(-50%, -50%) scale(1.07); }
+    .vsl-play .material-symbols-outlined { font-size: 46px; }
+
     /* 2. Cenário */
     .dados-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px; }
     .dado-card {
@@ -620,9 +638,14 @@
           <p class="hero-cta-linha">12 etapas · 12 meses de acesso ao app · 7 dias de garantia</p>
         </div>
         <div class="hero-phone">
-          <!-- VSL vertical: quando o vídeo estiver pronto, ele entra no lugar desta imagem, dentro do mesmo .phone -->
-          <div class="phone"><img src="assets/app/tela-curso.webp" alt="Tela do curso Opinião não é argumento no app, com as etapas, as práticas e o tempo de treino" width="600" height="1298" fetchpriority="high"></div>
-          <p class="phone-legenda">Tela real do curso no app</p>
+          <!-- VSL vertical (Vimeo 1253672647): capa local; o player entra no clique, sem cookies de rastreamento (dnt=1) -->
+          <div class="phone">
+            <button class="vsl" type="button" data-vimeo="1253672647" aria-label="Assistir ao vídeo de 4 minutos">
+              <img src="assets/vsl/capa-vsl.webp" alt="Felipe Pezzin, criador do curso, no início do vídeo" width="600" height="1067" fetchpriority="high">
+              <span class="vsl-play" aria-hidden="true"><span class="material-symbols-outlined">play_arrow</span></span>
+            </button>
+          </div>
+          <p class="phone-legenda">Vídeo de 4 minutos</p>
         </div>
       </div>
     </section>
@@ -991,6 +1014,21 @@
     const semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // Telas do app que se alternam dentro do celular (só enquanto o celular está na tela)
+    document.querySelectorAll('.vsl').forEach(botao => {
+      botao.addEventListener('click', () => {
+        const caixa = document.createElement('div');
+        caixa.className = 'vsl';
+        const player = document.createElement('iframe');
+        player.src = 'https://player.vimeo.com/video/' + botao.dataset.vimeo + '?autoplay=1&dnt=1&title=0&byline=0&portrait=0&playsinline=1';
+        player.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+        player.allowFullscreen = true;
+        player.referrerPolicy = 'strict-origin-when-cross-origin';
+        player.title = 'Vídeo: Leitura Crítica e Argumentação';
+        caixa.appendChild(player);
+        botao.replaceWith(caixa);
+      }, { once: true });
+    });
+
     document.querySelectorAll('.phone-anim').forEach(phone => {
       const telas = [...phone.querySelectorAll('img')];
       const bloco = phone.parentElement;
